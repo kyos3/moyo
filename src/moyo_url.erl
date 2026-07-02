@@ -273,9 +273,11 @@ parse_port(Bin) ->
     case Bin of
         none -> {ok, none};
         _ ->
-            case catch binary_to_integer(Bin) of
-                Portint when is_integer(Portint) andalso Portint > 0 -> {ok, Portint};
+            try binary_to_integer(Bin) of
+                Portint when Portint > 0 -> {ok, Portint};
                 _ -> {error, require_port_is_integer}
+            catch
+                _:_ -> {error, require_port_is_integer}
             end
     end.
 
